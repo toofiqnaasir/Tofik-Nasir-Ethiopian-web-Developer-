@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tofik Nasir · Ethiopian Web Developer</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f8faff;
+      color: #0b1a2f;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----- header / nav ----- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #1e3c72, #2a5298);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo i {
+      -webkit-text-fill-color: #2a5298;
+      margin-right: 6px;
+      background: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-weight: 500;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1f2e4a;
+      transition: 0.2s;
+      font-size: 1rem;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #2a5298;
+      border-bottom-color: #2a5298;
+    }
+    .nav-links a i {
+      margin-right: 6px;
+      color: #3b6ab0;
+    }
+
+    .btn-outline {
+      border: 1.5px solid #1e3c72;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #1e3c72;
+      transition: 0.25s;
+      cursor: default;
+    }
+    .btn-outline i {
+      margin-right: 6px;
+    }
+
+    /* ----- pages: hidden by default, shown via target ----- */
+    .page {
+      display: none;
+      animation: fadePage 0.35s ease;
+    }
+    .page:target {
+      display: block;
+    }
+    .page#home {
+      display: block; /* home visible by default */
+    }
+
+    @keyframes fadePage {
+      0% { opacity: 0.3; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- hero (home) ----- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3rem 0 4rem;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      flex: 1 1 380px;
+    }
+    .hero-content .badge {
+      background: #e8eff9;
+      color: #1e3c72;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.3px;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+    .hero-content h1 span {
+      color: #2a5298;
+      border-bottom: 4px solid #b6d0f0;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #2c405e;
+      max-width: 500px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 1.8rem;
+    }
+    .hero-stats div {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-stats .number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0b1a2f;
+    }
+    .hero-stats .label {
+      color: #4d627c;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-image {
+      flex: 1 1 340px;
+      background: linear-gradient(135deg, #dce6f5, #eef3fc);
+      border-radius: 40px;
+      padding: 1.8rem 1.8rem 0.8rem;
+      text-align: center;
+      box-shadow: 0 20px 40px -12px rgba(26, 52, 102, 0.2);
+    }
+    .hero-image i {
+      font-size: 6rem;
+      color: #1e3c72;
+      background: white;
+      padding: 1.8rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      margin-bottom: 1rem;
+    }
+    .hero-image h3 {
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-top: 0.2rem;
+    }
+    .hero-image .stack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+    .hero-image .stack span {
+      background: white;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e3c72;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    /* ----- section title (shared) ----- */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 2.5rem 0 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title i {
+      color: #2a5298;
+      font-size: 2rem;
+    }
+    .section-title small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #4d627c;
+      margin-left: 10px;
+    }
+
+    /* ----- cards (services, about, etc) ----- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.8rem;
+    }
+    .service-card {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      box-shadow: 0 8px 24px rgba(18, 45, 84, 0.04);
+      transition: 0.2s ease;
+      border: 1px solid rgba(202, 218, 243, 0.3);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #b6d0f0;
+      box-shadow: 0 20px 32px -12px rgba(30, 60, 114, 0.12);
+    }
+    .service-card i {
+      font-size: 2.4rem;
+      color: #1e3c72;
+      background: #e6effa;
+      padding: 0.7rem;
+      border-radius: 18px;
+      margin-bottom: 1.2rem;
+    }
+    .service-card h4 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .service-card p {
+      color: #3c5370;
+      font-size: 0.95rem;
+    }
+
+    /* ----- projects (portfolio) ----- */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 1rem;
+    }
+    .project-item {
+      background: white;
+      border-radius: 32px;
+      padding: 1.8rem 1.8rem 2rem;
+      border: 1px solid #e5edf8;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+    }
+    .project-item:hover {
+      border-color: #b0caf0;
+      box-shadow: 0 16px 32px -12px rgba(28, 56, 112, 0.08);
+    }
+    .project-item .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .project-item .top i {
+      font-size: 2.2rem;
+      color: #1e3c72;
+      background: #eaf1fc;
+      padding: 0.6rem;
+      border-radius: 18px;
+    }
+    .project-item .top .tag {
+      background: #dce6f5;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3c72;
+    }
+    .project-item h4 {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+    .project-item p {
+      color: #3b5372;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .project-item .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .project-item .tech span {
+      background: #f0f5fe;
+      padding: 0.15rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #1f3c66;
+    }
+
+    /* ----- about page specific ----- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 1.5rem 0;
+    }
+    .about-text {
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      border: 1px solid #e5edf8;
+    }
+    .about-text h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+      color: #1e3c72;
+    }
+    .about-text p {
+      color: #2c405e;
+      margin-bottom: 1rem;
+    }
+    .about-text ul {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+    .about-text ul li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #edf2f9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .about-text ul li i {
+      color: #2a5298;
+      width: 22px;
+    }
+    .skill-bars {
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      border: 1px solid #e5edf8;
+    }
+    .skill-bars h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+      color: #1e3c72;
+    }
+    .skill {
+      margin-bottom: 1rem;
+    }
+    .skill span {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+    }
+    .skill .bar {
+      height: 8px;
+      background: #dce6f5;
+      border-radius: 10px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .skill .bar .fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #2a5298, #5a7fc7);
+    }
+
+    /* ----- contact page ----- */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 1.5rem 0;
+    }
+    .contact-info {
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      border: 1px solid #e5edf8;
+    }
+    .contact-info h3 {
+      font-size: 1.6rem;
+      color: #1e3c72;
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      color: #2c405e;
+      margin-bottom: 1.8rem;
+    }
+    .contact-info .detail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+    .contact-info .detail i {
+      width: 36px;
+      height: 36px;
+      background: #e6effa;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1e3c72;
+      font-size: 1.2rem;
+    }
+    .contact-form {
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      border: 1px solid #e5edf8;
+    }
+    .contact-form h3 {
+      font-size: 1.6rem;
+      color: #1e3c72;
+      margin-bottom: 1.2rem;
+    }
+    .contact-form label {
+      font-weight: 500;
+      display: block;
+      margin-top: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid #dce6f5;
+      border-radius: 16px;
+      font-size: 1rem;
+      transition: 0.2s;
+      background: #fafcff;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #2a5298;
+      box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+    }
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .contact-form .submit-btn {
+      background: #1e3c72;
+      color: white;
+      border: none;
+      padding: 0.8rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-top: 1.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .contact-form .submit-btn:hover {
+      background: #2a5298;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(30, 60, 114, 0.2);
+    }
+
+    /* ----- testimonial (home) ----- */
+    .testimonial {
+      background: white;
+      border-radius: 48px;
+      padding: 2.8rem 3rem;
+      margin: 2.8rem 0 2rem;
+      border: 1px solid #e3edfb;
+      box-shadow: 0 12px 28px -10px rgba(26, 52, 102, 0.04);
+    }
+    .testimonial i {
+      color: #2a5298;
+      font-size: 2rem;
+      opacity: 0.5;
+      margin-right: 8px;
+    }
+    .testimonial p {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: #12263f;
+      max-width: 700px;
+    }
+    .testimonial .author {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .testimonial .author .avatar {
+      background: #1e3c72;
+      color: white;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+    .testimonial .author div span {
+      display: block;
+      font-weight: 600;
+    }
+    .testimonial .author div small {
+      color: #4d627c;
+    }
+
+    /* ----- footer ----- */
+    .footer {
+      margin: 4rem 0 2rem;
+      border-top: 1px solid #d6e2f5;
+      padding-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .footer .socials {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 1.3rem;
+    }
+    .footer .socials a {
+      color: #2a4670;
+      transition: 0.2s;
+    }
+    .footer .socials a:hover {
+      color: #0b1a2f;
+      transform: scale(1.05);
+    }
+    .footer .copy {
+      color: #4d627c;
+      font-size: 0.9rem;
+    }
+    .footer .copy i {
+      color: #b6c8e5;
+      margin: 0 4px;
+    }
+
+    /* ----- responsive ----- */
+    @media (max-width: 700px) {
+      .container { padding: 0 1.2rem; }
+      .navbar { flex-direction: column; align-items: stretch; gap: 0.6rem; }
+      .nav-links { gap: 0.8rem; justify-content: center; }
+      .hero-content h1 { font-size: 2.4rem; }
+      .hero-stats { gap: 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .testimonial { padding: 2rem 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 2rem; }
+      .hero-image i { font-size: 4rem; padding: 1.2rem; }
+      .section-title { font-size: 1.8rem; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- header -->
+  <header>
+    <div class="navbar">
+      <div class="logo"><i class="fas fa-code"></i> Tofik Nasir</div>
+      <div class="nav-links">
+        <a href="#home" class="active"><i class="fas fa-home"></i> Home</a>
+        <a href="#about"><i class="fas fa-user"></i> About</a>
+        <a href="#services"><i class="fas fa-cog"></i> Services</a>
+        <a href="#portfolio"><i class="fas fa-folder-open"></i> Portfolio</a>
+        <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ PAGE: HOME ============ -->
+  <div class="page" id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="badge"><i class="fas fa-rocket"></i> available for freelance</div>
+        <h1>Build · Deploy · <span>Innovate</span></h1>
+        <p>I'm Tofik Nasir — web developer from Ethiopia, crafting fast, responsive, and human-centered digital experiences.</p>
+        <div class="hero-stats">
+          <div><span class="number">5+</span><span class="label">years active</span></div>
+          <div><span class="number">40+</span><span class="label">projects</span></div>
+          <div><span class="number">100%</span><span class="label">client satisfaction</span></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-laptop-code"></i>
+        <h3>full‑stack dev</h3>
+        <div class="stack">
+          <span>React</span><span>Node</span><span>Python</span><span>TS</span><span>Tailwind</span>
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.9rem; color: #2a4f7a;">
+          <i class="fas fa-check-circle" style="color: #2563eb;"></i> 12+ technologies
+        </div>
+      </div>
+    </section>
+
+    <!-- testimonial on home -->
+    <div class="testimonial">
+      <i class="fas fa-quote-left"></i>
+      <p>“Tofik delivered our e‑commerce platform ahead of schedule. The code is clean, the performance is outstanding, and he truly understands the local market.”</p>
+      <div class="author">
+        <div class="avatar">MS</div>
+        <div><span>Meklit Solomon</span><small>Founder, EthioMart</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PAGE: ABOUT ============ -->
+  <div class="page" id="about">
+    <div class="section-title"><i class="fas fa-user-circle"></i> About Me <small>who i am</small></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Tofik Nasir</h3>
+        <p>I'm a full-stack web developer based in Addis Ababa, Ethiopia, with a passion for building clean, efficient, and user-friendly applications. I believe great design and solid code go hand in hand.</p>
+        <p>With 5+ years of experience, I've worked with startups, NGOs, and businesses across Ethiopia and beyond. I specialize in React, Node.js, and cloud deployment, with a focus on solutions tailored for the African context.</p>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</li>
+          <li><i class="fas fa-graduation-cap"></i> BSc in Software Engineering</li>
+          <li><i class="fas fa-code"></i> 12+ technologies mastered</li>
+          <li><i class="fas fa-heart"></i> Open‑source & community builder</li>
+        </ul>
+      </div>
+      <div class="skill-bars">
+        <h3>Technical Skills</h3>
+        <div class="skill"><span>HTML / CSS <span>95%</span></span><div class="bar"><div class="fill" style="width:95%"></div></div></div>
+        <div class="skill"><span>JavaScript / TypeScript <span>92%</span></span><div class="bar"><div class="fill" style="width:92%"></div></div></div>
+        <div class="skill"><span>React / Next.js <span>90%</span></span><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+        <div class="skill"><span>Node.js / Python <span>85%</span></span><div class="bar"><div class="fill" style="width:85%"></div></div></div>
+        <div class="skill"><span>Databases (SQL, Mongo) <span>80%</span></span><div class="bar"><div class="fill" style="width:80%"></div></div></div>
+        <div class="skill"><span>UI/UX Design <span>78%</span></span><div class="bar"><div class="fill" style="width:78%"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PAGE: SERVICES ============ -->
+  <div class="page" id="services">
+    <div class="section-title"><i class="fas fa-bolt"></i> Services <small>what i deliver</small></div>
+    <div class="cards-grid">
+      <div class="service-card">
+        <i class="fas fa-paint-brush"></i>
+        <h4>UI/UX design</h4>
+        <p>Pixel-perfect interfaces, wireframes, and prototypes with user‑centric flow.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-code"></i>
+        <h4>frontend dev</h4>
+        <p>React, Vue, or vanilla — responsive, accessible, and blazing fast.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-server"></i>
+        <h4>backend & API</h4>
+        <p>Scalable REST APIs, databases, auth, and cloud deployment.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-mobile-alt"></i>
+        <h4>mobile ready</h4>
+        <p>Progressive web apps and cross‑platform responsive layouts.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="portfolio">
+    <div class="section-title"><i class="fas fa-folder-open"></i> Portfolio <small>recent work</small></div>
+    <div class="project-grid">
+      <div class="project-item">
+        <div class="top"><i class="fas fa-store"></i><span class="tag">e‑com</span></div>
+        <h4>EthioMart</h4>
+        <p>Full‑stack e‑commerce platform with local payment integration and admin dashboard.</p>
+        <div class="tech"><span>Next.js</span><span>Stripe</span><span>Postgres</span></div>
+      </div>
+      <div class="project-item">
+        <div class="top"><i class="fas fa-robot"></i><span class="tag">AI</span></div>
+        <h4>Afan Oromo Chat</h4>
+        <p>Real‑time AI assistant with Oromic language support and sentiment analysis.</p>
+        <div class="tech"><span>React</span><span>Node</span><span>Socket.io</span></div>
+      </div>
+      <div class="project-item">
+        <div class="top"><i class="fas fa-chart-line"></i><span class="tag">analytics</span></div>
+        <h4>VizFlow</h4>
+        <p>Interactive data dashboard with live charts and exportable reports for NGOs.</p>
+        <div class="tech"><span>D3</span><span>Vue</span><span>FastAPI</span></div>
+      </div>
+      <div class="project-item">
+        <div class="top"><i class="fas fa-calendar-check"></i><span class="tag">SaaS</span></div>
+        <h4>EventHub</h4>
+        <p>Event management platform with ticketing, scheduling, and real-time updates.</p>
+        <div class="tech"><span>React</span><span>Firebase</span><span>Express</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="contact">
+    <div class="section-title"><i class="fas fa-paper-plane"></i> Contact <small>get in touch</small></div>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Let's work together</h3>
+        <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+        <div class="detail"><i class="fas fa-phone-alt"></i> <span>+251 0993700060</span></div>
+        <div class="detail"><i class="fas fa-envelope"></i> <span>toofiqnaasir52@gmail.com</span></div>
+        <div class="detail"><i class="fas fa-map-marker-alt"></i> <span>Addis Ababa, Ethiopia</span></div>
+        <div class="detail"><i class="fab fa-github"></i> <span>github.com/tofiknasirdev</span></div>
+      </div>
+      <div class="contact-form">
+        <h3>Send a message</h3>
+        <form>
+          <label>Your name</label>
+          <input type="text" placeholder="e.g. fami kunuz" />
+          <label>Email address</label>
+          <input type="email" placeholder="famikunuz@example.com" />
+          <label>Message</label>
+          <textarea placeholder="Tell me about your project..."></textarea>
+          <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="copy">
+      <i class="fas fa-copyright"></i> 2026 Tofik Nasir — crafted with <i class="fas fa-heart" style="color: #b02b4c;"></i>
+    </div>
+    <div class="socials">
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-x-twitter"></i></a>
+      <a href="#"><i class="fab fa-dribbble"></i></a>
+      <a href="#"><i class="fas fa-envelope"></i></a>
+    </div>
+  </footer>
+
+</div> <!-- container -->
+
+<!-- highlight active nav link based on hash -->
+<script>
+  (function() {
+    const links = document.querySelectorAll('.nav-links a');
+    const pages = document.querySelectorAll('.page');
+
+    function updateActive() {
+      const hash = window.location.hash || '#home';
+      links.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === hash);
+      });
+      // ensure home visible if no hash
+      pages.forEach(p => p.style.display = 'none');
+      const target = document.querySelector(hash) || document.querySelector('#home');
+      if (target) target.style.display = 'block';
+    }
+
+    window.addEventListener('hashchange', updateActive);
+    window.addEventListener('load', updateActive);
+  })();
+</script>
+
+</body>
+</html>
